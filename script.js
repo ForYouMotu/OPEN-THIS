@@ -1,0 +1,369 @@
+
+const homeScreen = document.getElementById("homeScreen");
+const giftScreen = document.getElementById("giftScreen");
+const noScreen = document.getElementById("noScreen");
+const yesScreen = document.getElementById("yesScreen");
+const penguinScreen = document.getElementById("penguinScreen");
+const revealScreen = document.getElementById("revealScreen");
+const cakeScreen = document.getElementById("cakeScreen");
+
+const allScreens = [
+    homeScreen,
+    giftScreen,
+    noScreen,
+    yesScreen,
+    penguinScreen,
+    revealScreen,
+    cakeScreen
+];
+
+function showScreen(screenToShow) {
+    allScreens.forEach(screen => {
+        screen.hidden = screen !== screenToShow;
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// NAVIGATION
+document.getElementById("startButton").addEventListener("click", () => {
+    showScreen(giftScreen);
+});
+
+document.getElementById("noButton").addEventListener("click", () => {
+    showScreen(noScreen);
+});
+
+document.getElementById("retryButton").addEventListener("click", () => {
+    showScreen(giftScreen);
+});
+
+document.getElementById("yesButton").addEventListener("click", () => {
+    showScreen(yesScreen);
+});
+
+document.getElementById("surpriseButton").addEventListener("click", () => {
+    showScreen(penguinScreen);
+});
+
+// SURPRISE CONTENT
+const surprises = {
+    letter: {
+        emoji: "💌",
+        eyebrow: "a little letter from KRISH",
+        title: "JUST FOR<br><span>YOU</span>",
+        message: `Dear Anandana,
+
+First of all, HAPPY BIRTHDAY! ❤️
+
+I honestly don't know how to put everything into words, but I hope you know how special you are to me.
+
+You have this little way of making ordinary days feel better. Even the smallest conversations, random laughs and silly moments become memories I genuinely treasure.
+
+I hope you never stop being the person you are. Keep being your crazy, adorable self. Keep chasing your dreams, laughing loudly and making beautiful memories.
+
+And whenever life gets a little difficult, remember that you deserve happiness, kindness and all the beautiful things this world has to offer.
+
+Thank you for being YOU.
+
+Happy Birthday once again, Anandana. Here's to many more memories, laughs and silly adventures!
+
+With lots of love,
+KRISH ♡`
+    },
+
+    reminder: {
+        emoji: "🌷",
+        eyebrow: "something I want you to remember",
+        title: "YOU ARE<br><span>AMAZING!</span>",
+        message: `Hey Anandana!
+
+A few little reminders:
+
+♡ You are more special than you realise.
+
+♡ Your smile can make an ordinary day brighter.
+
+♡ You don't have to be perfect to be wonderful.
+
+♡ Your dreams matter, and I hope you chase every single one of them.
+
+♡ Never change the beautiful little things that make you YOU.
+
+And most importantly...
+
+PLEASE NEVER FORGET TO SMILE!
+
+The world is a little more beautiful with you in it. ♡`
+    },
+
+    hug: {
+        emoji: "🐧🫂",
+        eyebrow: "a special delivery for you",
+        title: "BIGGEST<br><span>HUG EVER!</span>",
+        message: `WARNING: EXTREMELY CUTE PENGUIN HUG INCOMING!
+
+🐧💗
+
+Imagine this tiny penguin waddling towards you with its little arms wide open...
+
+And then...
+
+THE BIGGEST BIRTHDAY HUG!
+
+May your day be full of happiness, warm moments, unexpected surprises and endless laughter.
+
+Sending you a thousand virtual hugs!
+
+HAPPY BIRTHDAY, ANANDANA! ♡
+
+— KRISH`
+    }
+};
+
+// OPEN A SURPRISE
+document.querySelectorAll(".penguin-card").forEach(card => {
+    card.addEventListener("click", () => {
+        const surprise = surprises[card.dataset.surprise];
+
+        document.getElementById("revealEmoji").textContent = surprise.emoji;
+        document.getElementById("revealEyebrow").textContent = surprise.eyebrow;
+        document.getElementById("revealTitle").innerHTML = surprise.title;
+        document.getElementById("revealMessage").textContent = surprise.message;
+
+        const emoji = document.getElementById("revealEmoji");
+        emoji.classList.remove("hugging");
+
+        if (card.dataset.surprise === "hug") {
+            emoji.classList.add("hugging");
+        }
+
+        showScreen(revealScreen);
+    });
+});
+
+// HUG ANIMATION
+// Keep your existing .hugging CSS animation in style.css.
+
+// RETURN TO PENGUINS
+document.getElementById("backButton").addEventListener("click", () => {
+    showScreen(penguinScreen);
+});
+
+// CAKE SCREEN ELEMENTS
+const micButton = document.getElementById("micButton");
+const micButtonText = document.getElementById("micButtonText");
+const micStatus = document.getElementById("micStatus");
+const manualBlowButton = document.getElementById("manualBlowButton");
+const cakeAgainButton = document.getElementById("cakeAgainButton");
+
+let audioContext = null;
+let microphoneStream = null;
+let animationFrame = null;
+let isBlown = false;
+let loudSoundStart = null;
+
+// STOP MICROPHONE
+function stopMicrophone() {
+    if (animationFrame) {
+        cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+    }
+
+    if (microphoneStream) {
+        microphoneStream.getTracks().forEach(track => track.stop());
+        microphoneStream = null;
+    }
+
+    if (audioContext) {
+        audioContext.close().catch(() => {});
+        audioContext = null;
+    }
+
+    loudSoundStart = null;
+}
+
+// RESET CAKE
+function resetCake() {
+    stopMicrophone();
+
+    isBlown = false;
+
+    ["flame1", "flame2", "flame3"].forEach(id => {
+        document.getElementById(id).classList.remove("blown-out");
+    });
+
+    document.getElementById("birthdayBackdrop").hidden = true;
+    document.getElementById("balloonContainer").innerHTML = "";
+
+    micButton.hidden = false;
+    micButton.disabled = false;
+    micButtonText.textContent = "ENABLE MICROPHONE 🎤";
+
+    manualBlowButton.hidden = false;
+    cakeAgainButton.hidden = true;
+
+    micStatus.textContent =
+        "Allow microphone access, then blow gently towards it.";
+}
+
+// OPEN CAKE PAGE
+document.getElementById("cakeButton").addEventListener("click", () => {
+    resetCake();
+    showScreen(cakeScreen);
+});
+
+// BLOW CANDLES
+function blowCandles() {
+    if (isBlown) return;
+
+    isBlown = true;
+    stopMicrophone();
+
+    ["flame1", "flame2", "flame3"].forEach((id, index) => {
+        setTimeout(() => {
+            document.getElementById(id).classList.add("blown-out");
+        }, index * 180);
+    });
+
+    micStatus.textContent = "WISH GRANTED! HAPPY BIRTHDAY ANANDANA! 🎉";
+    micButton.hidden = true;
+    manualBlowButton.hidden = true;
+    cakeAgainButton.hidden = false;
+
+    // Show birthday text
+    document.getElementById("birthdayBackdrop").hidden = false;
+
+    // Launch balloons after the candles go out
+    setTimeout(createBalloons, 500);
+}
+
+// CREATE FLYING BALLOONS
+function createBalloons() {
+    const container = document.getElementById("balloonContainer");
+    container.innerHTML = "";
+
+    const balloonColors = [
+        "#e87988",
+        "#f3c65d",
+        "#88a78b",
+        "#9d91c5",
+        "#efad78",
+        "#85b9c7",
+        "#e9a8c2"
+    ];
+
+    for (let i = 0; i < 18; i++) {
+        const balloon = document.createElement("div");
+        balloon.className = "balloon";
+
+        balloon.style.left = `${Math.random() * 94}%`;
+        balloon.style.backgroundColor =
+            balloonColors[i % balloonColors.length];
+
+        balloon.style.setProperty(
+            "--duration",
+            `${5 + Math.random() * 4}s`
+        );
+
+        balloon.style.setProperty(
+            "--delay",
+            `${Math.random() * 2}s`
+        );
+
+        container.appendChild(balloon);
+    }
+}
+
+// ENABLE MICROPHONE
+async function startMicrophone() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        micStatus.textContent =
+            "Microphone isn't supported here. Use the button below instead.";
+        return;
+    }
+
+    try {
+        micButton.disabled = true;
+        micButtonText.textContent = "STARTING MICROPHONE...";
+        micStatus.textContent = "Please allow microphone access.";
+
+        microphoneStream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        if (audioContext.state === "suspended") {
+            await audioContext.resume();
+        }
+
+        const source = audioContext.createMediaStreamSource(microphoneStream);
+        const analyser = audioContext.createAnalyser();
+
+        analyser.fftSize = 1024;
+        source.connect(analyser);
+
+        const samples = new Float32Array(analyser.fftSize);
+
+        micButtonText.textContent = "MICROPHONE IS ON 🎤";
+        micButton.disabled = false;
+        micStatus.textContent =
+            "Now blow gently towards your microphone!";
+
+        function detectBlow() {
+            if (isBlown || !audioContext) return;
+
+            analyser.getFloatTimeDomainData(samples);
+
+            let sum = 0;
+
+            for (let i = 0; i < samples.length; i++) {
+                sum += samples[i] * samples[i];
+            }
+
+            const volume = Math.sqrt(sum / samples.length);
+
+            // Detect a sustained loud sound.
+            if (volume > 0.085) {
+                if (loudSoundStart === null) {
+                    loudSoundStart = Date.now();
+                }
+
+                if (Date.now() - loudSoundStart > 450) {
+                    blowCandles();
+                    return;
+                }
+            } else {
+                loudSoundStart = null;
+            }
+
+            animationFrame = requestAnimationFrame(detectBlow);
+        }
+
+        detectBlow();
+
+    } catch (error) {
+        console.error("Microphone error:", error);
+
+        micButton.disabled = false;
+        micButtonText.textContent = "TRY MICROPHONE AGAIN 🎤";
+
+        micStatus.textContent =
+            "Microphone permission wasn't available. Use the manual button below.";
+    }
+}
+
+micButton.addEventListener("click", startMicrophone);
+
+// MANUAL FALLBACK
+manualBlowButton.addEventListener("click", blowCandles);
+
+// CELEBRATE AGAIN
+cakeAgainButton.addEventListener("click", resetCake);
+
+// Clean up microphone if the page is closed or refreshed
+window.addEventListener("pagehide", stopMicrophone);
