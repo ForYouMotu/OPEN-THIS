@@ -1,4 +1,10 @@
 
+// ==========================================
+// ANANDANA'S BIRTHDAY WEBSITE
+// Main JavaScript
+// ==========================================
+
+// SCREEN ELEMENTS
 const homeScreen = document.getElementById("homeScreen");
 const giftScreen = document.getElementById("giftScreen");
 const noScreen = document.getElementById("noScreen");
@@ -9,6 +15,16 @@ const cakeScreen = document.getElementById("cakeScreen");
 const memoryScreen = document.getElementById("memoryScreen");
 const memoryButton = document.getElementById("memoryButton");
 
+// NEW GIFT SCREEN ELEMENTS
+const giftLetterScreen = document.getElementById("giftLetterScreen");
+const openGiftButton = document.getElementById("openGiftButton");
+const giftBoxButton = document.getElementById("giftBoxButton");
+const letterPaper = document.getElementById("letterPaper");
+const giftHint = document.getElementById("giftHint");
+const birthdayLetterText = document.getElementById("birthdayLetterText");
+const giftBackButton = document.getElementById("giftBackButton");
+
+// ALL SCREENS
 const allScreens = [
     homeScreen,
     giftScreen,
@@ -17,12 +33,16 @@ const allScreens = [
     penguinScreen,
     revealScreen,
     cakeScreen,
-    memoryScreen
+    memoryScreen,
+    giftLetterScreen
 ];
 
+// SCREEN NAVIGATION
 function showScreen(screenToShow) {
     allScreens.forEach(screen => {
-        screen.hidden = screen !== screenToShow;
+        if (screen) {
+            screen.hidden = screen !== screenToShow;
+        }
     });
 
     window.scrollTo({
@@ -31,7 +51,10 @@ function showScreen(screenToShow) {
     });
 }
 
+// ==========================================
 // NAVIGATION
+// ==========================================
+
 document.getElementById("startButton").addEventListener("click", () => {
     showScreen(giftScreen);
 });
@@ -52,7 +75,10 @@ document.getElementById("surpriseButton").addEventListener("click", () => {
     showScreen(penguinScreen);
 });
 
-// SURPRISE CONTENT
+// ==========================================
+// THREE PENGUIN SURPRISES
+// ==========================================
+
 const surprises = {
     letter: {
         emoji: "💌",
@@ -127,10 +153,12 @@ HAPPY BIRTHDAY, ANANDANA! ♡
     }
 };
 
-// OPEN A SURPRISE
+// OPEN A PENGUIN SURPRISE
 document.querySelectorAll(".penguin-card").forEach(card => {
     card.addEventListener("click", () => {
         const surprise = surprises[card.dataset.surprise];
+
+        if (!surprise) return;
 
         document.getElementById("revealEmoji").textContent = surprise.emoji;
         document.getElementById("revealEyebrow").textContent = surprise.eyebrow;
@@ -148,12 +176,15 @@ document.querySelectorAll(".penguin-card").forEach(card => {
     });
 });
 
-// RETURN TO PENGUINS
+// BACK TO PENGUINS
 document.getElementById("backButton").addEventListener("click", () => {
     showScreen(penguinScreen);
 });
 
+// ==========================================
 // CAKE SCREEN ELEMENTS
+// ==========================================
+
 const micButton = document.getElementById("micButton");
 const micButtonText = document.getElementById("micButtonText");
 const micStatus = document.getElementById("micStatus");
@@ -166,7 +197,13 @@ let animationFrame = null;
 let isBlown = false;
 let loudSoundStart = null;
 
+// NEW: GIFT BUTTON TIMER
+let giftPromptTimer = null;
+
+// ==========================================
 // STOP MICROPHONE
+// ==========================================
+
 function stopMicrophone() {
     if (animationFrame !== null) {
         cancelAnimationFrame(animationFrame);
@@ -192,20 +229,47 @@ function stopMicrophone() {
     loudSoundStart = null;
 }
 
-// RESET CAKE
+// ==========================================
+// RESET CAKE AND GIFT
+// ==========================================
+
 function resetCake() {
+
+    // Hide existing buttons
     memoryButton.hidden = true;
+    openGiftButton.hidden = true;
+
+    // Cancel pending gift button timer
+    if (giftPromptTimer !== null) {
+        clearTimeout(giftPromptTimer);
+        giftPromptTimer = null;
+    }
+
+    // Reset gift box
+    giftBoxButton.classList.remove("opened");
+    giftBoxButton.disabled = false;
+    giftBoxButton.setAttribute("aria-expanded", "false");
+
+    // Hide letter
+    letterPaper.hidden = true;
+
+    giftHint.textContent =
+        "I saved something special for you. Tap to open it!";
+
     stopMicrophone();
 
     isBlown = false;
 
+    // Restore candle flames
     ["flame1", "flame2", "flame3"].forEach(id => {
         document.getElementById(id).classList.remove("blown-out");
     });
 
+    // Hide birthday celebration
     document.getElementById("birthdayBackdrop").hidden = true;
     document.getElementById("balloonContainer").innerHTML = "";
 
+    // Restore microphone controls
     micButton.hidden = false;
     micButton.disabled = false;
     micButtonText.textContent = "ENABLE MICROPHONE 🎤";
@@ -217,19 +281,26 @@ function resetCake() {
         "Allow microphone access, then blow gently towards it.";
 }
 
+// ==========================================
 // OPEN CAKE PAGE
+// ==========================================
+
 document.getElementById("cakeButton").addEventListener("click", () => {
     resetCake();
     showScreen(cakeScreen);
 });
 
+// ==========================================
 // BLOW CANDLES
+// ==========================================
+
 function blowCandles() {
     if (isBlown) return;
 
     isBlown = true;
     stopMicrophone();
 
+    // Blow out candles one by one
     ["flame1", "flame2", "flame3"].forEach((id, index) => {
         setTimeout(() => {
             document.getElementById(id).classList.add("blown-out");
@@ -237,19 +308,37 @@ function blowCandles() {
     });
 
     micStatus.textContent = "WISH GRANTED! HAPPY BIRTHDAY ANANDANA! 🎉";
+
     micButton.hidden = true;
     manualBlowButton.hidden = true;
+
     cakeAgainButton.hidden = false;
     memoryButton.hidden = false;
 
-    // Show birthday text
+    // SHOW BIRTHDAY BACKDROP
     document.getElementById("birthdayBackdrop").hidden = false;
 
-    // Launch balloons after the candles go out
+    // LAUNCH BALLOONS
     setTimeout(createBalloons, 500);
+
+    // NEW: SHOW GIFT BUTTON AFTER CELEBRATION
+    if (giftPromptTimer !== null) {
+        clearTimeout(giftPromptTimer);
+    }
+
+    giftPromptTimer = setTimeout(() => {
+        if (isBlown && !cakeScreen.hidden) {
+            openGiftButton.hidden = false;
+        }
+
+        giftPromptTimer = null;
+    }, 2500);
 }
 
+// ==========================================
 // CREATE FLYING BALLOONS
+// ==========================================
+
 function createBalloons() {
     const container = document.getElementById("balloonContainer");
     container.innerHTML = "";
@@ -269,6 +358,7 @@ function createBalloons() {
         balloon.className = "balloon";
 
         balloon.style.left = `${Math.random() * 94}%`;
+
         balloon.style.backgroundColor =
             balloonColors[i % balloonColors.length];
 
@@ -286,14 +376,16 @@ function createBalloons() {
     }
 }
 
-// ENABLE MICROPHONE - iPHONE SAFARI + ANDROID CHROME
+// ==========================================
+// MICROPHONE - IPHONE SAFARI + ANDROID CHROME
+// ==========================================
+
 async function startMicrophone() {
     if (isBlown || microphoneStream) return;
 
     const AudioContextClass =
         window.AudioContext || window.webkitAudioContext;
 
-    // Check browser support
     if (
         !navigator.mediaDevices ||
         !navigator.mediaDevices.getUserMedia ||
@@ -309,14 +401,10 @@ async function startMicrophone() {
         micButtonText.textContent = "STARTING MICROPHONE...";
         micStatus.textContent = "Please allow microphone access.";
 
-        // Create AudioContext directly from the button tap.
-        // Safari on iPhone requires user interaction to start audio.
         audioContext = new AudioContextClass();
 
-        // Start resuming immediately, before awaiting microphone permission.
         const resumePromise = audioContext.resume();
 
-        // Request microphone permission
         microphoneStream = await navigator.mediaDevices.getUserMedia({
             audio: {
                 echoCancellation: false,
@@ -326,7 +414,6 @@ async function startMicrophone() {
             video: false
         });
 
-        // Make sure audio is running
         await resumePromise;
 
         if (audioContext.state !== "running") {
@@ -341,7 +428,6 @@ async function startMicrophone() {
         analyser.fftSize = 2048;
         source.connect(analyser);
 
-        // Use byte audio data for broader browser compatibility
         const samples = new Uint8Array(analyser.fftSize);
 
         loudSoundStart = null;
@@ -372,8 +458,6 @@ async function startMicrophone() {
 
             const volume = Math.sqrt(sum / samples.length);
 
-            // Detect a sustained blowing sound.
-            // Threshold may need slight adjustment for different phones.
             if (volume > 0.065) {
                 if (loudSoundStart === null) {
                     loudSoundStart = Date.now();
@@ -395,13 +479,11 @@ async function startMicrophone() {
     } catch (error) {
         console.error("Microphone error:", error);
 
-        // Stop microphone tracks if setup fails
         if (microphoneStream) {
             microphoneStream.getTracks().forEach(track => track.stop());
             microphoneStream = null;
         }
 
-        // Close audio context if setup fails
         if (audioContext) {
             const oldAudioContext = audioContext;
             audioContext = null;
@@ -424,21 +506,85 @@ async function startMicrophone() {
 // MICROPHONE BUTTON
 micButton.addEventListener("click", startMicrophone);
 
-// MANUAL FALLBACK
+// MANUAL CANDLE-BLOWING BUTTON
 manualBlowButton.addEventListener("click", blowCandles);
 
 // CELEBRATE AGAIN
 cakeAgainButton.addEventListener("click", resetCake);
 
-// Clean up microphone if the page is closed or refreshed
+// CLEAN UP MICROPHONE WHEN PAGE CLOSES
 window.addEventListener("pagehide", stopMicrophone);
 
-// OPEN MEMORY PATHWAY
+// ==========================================
+// MEMORY PATHWAY
+// ==========================================
+
 memoryButton.addEventListener("click", () => {
     showScreen(memoryScreen);
 });
 
-// RETURN TO CAKE
 document.getElementById("memoryBackButton").addEventListener("click", () => {
+    showScreen(cakeScreen);
+});
+
+// ==========================================
+// NEW: FINAL GIFT AND LETTER
+// ==========================================
+
+// OPEN GIFT SCREEN
+openGiftButton.addEventListener("click", () => {
+    if (!isBlown) return;
+
+    showScreen(giftLetterScreen);
+});
+
+// OPEN GIFT BOX
+giftBoxButton.addEventListener("click", () => {
+    if (giftBoxButton.disabled) return;
+
+    giftBoxButton.disabled = true;
+    giftBoxButton.classList.add("opened");
+    giftBoxButton.setAttribute("aria-expanded", "true");
+
+    giftHint.textContent =
+        "A little piece of my heart, just for you...";
+
+    setTimeout(() => {
+        letterPaper.hidden = false;
+        giftHint.textContent = "I hope this makes you smile ♡";
+    }, 750);
+});
+
+// THE BIRTHDAY LETTER
+birthdayLetterText.textContent = `Happy Birthday to my favorite human in the entire universe 🪐❤️
+
+Honestly, mere paas words kam pad jayenge to describe how much you mean to me, but I’ll try my best 📖💌.
+
+Jab se tum meri life mein aaye ho, everything just feels so much more cinematic and "right" 🎞️✨.
+
+Tum sirf mere boyfriend nahi ho, tum meri wo "safe place" ho jahan main sukoon se apni saari baatein share kar sakti hoon ☕🏡.
+
+I still cherish every small memory we’ve built 🕯️🕰️—from our random deep talks to those silly fights where we ended up laughing anyway 🌊🤍.
+
+Tumhara wo mujhe tease karna 🤏😜 aur phir utne hi pyaar se manana, it’s these little things that make me fall for you every single day over again 🎀🎀.
+
+I know main kabhi kabhi bohot ziddi ho jati hoon 🎀🙈, but thank you for being my constant and for always staying patient with me ⚓🧸.
+
+Aaj tumhara din hai and I want the universe to bring you all the magic you deserve 🌌🌙.
+
+Main chahti hoon ki tum hamesha aise hi haste raho, kyunki tumhari smile hi meri favorite view hai 📸🎞️.
+
+May this year be a beautiful chapter filled with growth, peace, and endless love 🌿🕊️.
+
+You deserve the world and so much more 🌍💫.
+
+Cheers to the one who handles my drama with so much grace 🥂🧸.
+
+Happy Birthday, baby 🎂🌊
+
+I love you more than words can ever truly capture 🌹🖤... ab jaldi se milo, birthday celebrations are waiting! 🥂🎀✨🧺`;
+
+// BACK TO CAKE CELEBRATION
+giftBackButton.addEventListener("click", () => {
     showScreen(cakeScreen);
 });
