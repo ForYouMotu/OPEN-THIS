@@ -148,9 +148,6 @@ document.querySelectorAll(".penguin-card").forEach(card => {
     });
 });
 
-// HUG ANIMATION
-// Keep your existing .hugging CSS animation in style.css.
-
 // RETURN TO PENGUINS
 document.getElementById("backButton").addEventListener("click", () => {
     showScreen(penguinScreen);
@@ -171,7 +168,7 @@ let loudSoundStart = null;
 
 // STOP MICROPHONE
 function stopMicrophone() {
-    if (animationFrame) {
+    if (animationFrame !== null) {
         cancelAnimationFrame(animationFrame);
         animationFrame = null;
     }
@@ -182,8 +179,14 @@ function stopMicrophone() {
     }
 
     if (audioContext) {
-        audioContext.close().catch(() => {});
+        const oldAudioContext = audioContext;
         audioContext = null;
+
+        if (oldAudioContext.state !== "closed") {
+            oldAudioContext.close().catch(error => {
+                console.log("Audio context cleanup:", error);
+            });
+        }
     }
 
     loudSoundStart = null;
@@ -222,7 +225,6 @@ document.getElementById("cakeButton").addEventListener("click", () => {
 
 // BLOW CANDLES
 function blowCandles() {
-    
     if (isBlown) return;
 
     isBlown = true;
@@ -284,11 +286,21 @@ function createBalloons() {
     }
 }
 
-// ENABLE MICROPHONE
+// ENABLE MICROPHONE - iPHONE SAFARI + ANDROID CHROME
 async function startMicrophone() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    if (isBlown || microphoneStream) return;
+
+    const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+    // Check browser support
+    if (
+        !navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia ||
+        !AudioContextClass
+    ) {
         micStatus.textContent =
-            "Microphone isn't supported here. Use the button below instead.";
+            "Microphone unavailable. Please use the manual button instead.";
         return;
     }
 
@@ -297,49 +309,77 @@ async function startMicrophone() {
         micButtonText.textContent = "STARTING MICROPHONE...";
         micStatus.textContent = "Please allow microphone access.";
 
+        // Create AudioContext directly from the button tap.
+        // Safari on iPhone requires user interaction to start audio.
+        audioContext = new AudioContextClass();
+
+        // Start resuming immediately, before awaiting microphone permission.
+        const resumePromise = audioContext.resume();
+
+        // Request microphone permission
         microphoneStream = await navigator.mediaDevices.getUserMedia({
-            audio: true
+            audio: {
+                echoCancellation: false,
+                noiseSuppression: false,
+                autoGainControl: false
+            },
+            video: false
         });
 
-        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        // Make sure audio is running
+        await resumePromise;
 
-        if (audioContext.state === "suspended") {
+        if (audioContext.state !== "running") {
             await audioContext.resume();
         }
 
-        const source = audioContext.createMediaStreamSource(microphoneStream);
+        const source =
+            audioContext.createMediaStreamSource(microphoneStream);
+
         const analyser = audioContext.createAnalyser();
 
-        analyser.fftSize = 1024;
+        analyser.fftSize = 2048;
         source.connect(analyser);
 
-        const samples = new Float32Array(analyser.fftSize);
+        // Use byte audio data for broader browser compatibility
+        const samples = new Uint8Array(analyser.fftSize);
+
+        loudSoundStart = null;
 
         micButtonText.textContent = "MICROPHONE IS ON 🎤";
         micButton.disabled = false;
+
         micStatus.textContent =
             "Now blow gently towards your microphone!";
 
         function detectBlow() {
-            if (isBlown || !audioContext) return;
+            if (
+                isBlown ||
+                !audioContext ||
+                audioContext.state !== "running"
+            ) {
+                return;
+            }
 
-            analyser.getFloatTimeDomainData(samples);
+            analyser.getByteTimeDomainData(samples);
 
             let sum = 0;
 
             for (let i = 0; i < samples.length; i++) {
-                sum += samples[i] * samples[i];
+                const normalized = (samples[i] - 128) / 128;
+                sum += normalized * normalized;
             }
 
             const volume = Math.sqrt(sum / samples.length);
 
-            // Detect a sustained loud sound.
-            if (volume > 0.085) {
+            // Detect a sustained blowing sound.
+            // Threshold may need slight adjustment for different phones.
+            if (volume > 0.065) {
                 if (loudSoundStart === null) {
                     loudSoundStart = Date.now();
                 }
 
-                if (Date.now() - loudSoundStart > 450) {
+                if (Date.now() - loudSoundStart > 550) {
                     blowCandles();
                     return;
                 }
@@ -355,14 +395,33 @@ async function startMicrophone() {
     } catch (error) {
         console.error("Microphone error:", error);
 
+        // Stop microphone tracks if setup fails
+        if (microphoneStream) {
+            microphoneStream.getTracks().forEach(track => track.stop());
+            microphoneStream = null;
+        }
+
+        // Close audio context if setup fails
+        if (audioContext) {
+            const oldAudioContext = audioContext;
+            audioContext = null;
+
+            if (oldAudioContext.state !== "closed") {
+                await oldAudioContext.close().catch(() => {});
+            }
+        }
+
+        loudSoundStart = null;
+
         micButton.disabled = false;
         micButtonText.textContent = "TRY MICROPHONE AGAIN 🎤";
 
         micStatus.textContent =
-            "Microphone permission wasn't available. Use the manual button below.";
+            "Microphone access unavailable. Allow permission or use the manual button.";
     }
 }
 
+// MICROPHONE BUTTON
 micButton.addEventListener("click", startMicrophone);
 
 // MANUAL FALLBACK
@@ -373,6 +432,7 @@ cakeAgainButton.addEventListener("click", resetCake);
 
 // Clean up microphone if the page is closed or refreshed
 window.addEventListener("pagehide", stopMicrophone);
+
 // OPEN MEMORY PATHWAY
 memoryButton.addEventListener("click", () => {
     showScreen(memoryScreen);
