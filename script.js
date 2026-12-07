@@ -82,9 +82,9 @@ document.getElementById("surpriseButton").addEventListener("click", () => {
 const surprises = {
     letter: {
         emoji: "💌",
-        eyebrow: "a little letter from KRISH",
+        eyebrow: "GOOFY has leaved this letter for you",
         title: "JUST FOR<br><span>YOU</span>",
-        message: `Dear Anandana,
+        message: `Dear MOTU,
 
 First of all, HAPPY BIRTHDAY! ❤️
 
@@ -101,7 +101,7 @@ Thank you for being YOU.
 Happy Birthday once again, Anandana. Here's to many more memories, laughs and silly adventures!
 
 With lots of love,
-KRISH ♡`
+YOUR GOOFY ♡`
     },
 
     reminder: {
@@ -149,7 +149,7 @@ Sending you a thousand virtual hugs!
 
 HAPPY BIRTHDAY, ANANDANA! ♡
 
-— KRISH`
+— GOOFY`
     }
 };
 

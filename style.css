@@ -98,13 +98,15 @@ h1 span {
     clip-path: polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);
 }
 
+/* WELCOME PANDA */
+
 .illustration {
     height: 300px;
     position: relative;
     margin: 5px auto;
 }
 
-.penguin {
+.panda {
     width: min(100%, 340px);
     height: 100%;
     animation: bob 3s ease-in-out infinite;
@@ -202,7 +204,9 @@ h1 span {
     font-size: clamp(43px, 9vw, 75px);
 }
 
-.mini-penguin {
+/* MINI PANDA */
+
+.mini-panda {
     position: relative;
     margin: 30px 0 15px;
     font-size: 155px;
@@ -244,14 +248,29 @@ h1 span {
     background: var(--sage);
 }
 
-.crying-penguin {
-    display: block;
+/* CRYING PANDA */
+
+.crying-panda {
     width: min(85%, 340px);
-    height: auto;
+    min-height: 230px;
     margin: 25px auto 10px;
+    display: grid;
+    place-items: center;
+    background: #fff1e8;
     border: 3px solid var(--ink);
-    border-radius: 12px;
+    border-radius: 18px;
     box-shadow: 0 6px 0 var(--ink);
+    font-size: clamp(110px, 25vw, 170px);
+    animation: pandaSad 2s ease-in-out infinite;
+}
+
+@keyframes pandaSad {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-5px) rotate(2deg);
+    }
 }
 
 .happy-heart {
@@ -269,7 +288,7 @@ h1 span {
     transform: rotate(-8deg);
 }
 
-/* THREE PENGUIN CHOICES */
+/* THREE PANDA CHOICES */
 
 .penguin-options {
     width: 100%;
@@ -394,7 +413,7 @@ h1 span {
         min-height: 85svh;
     }
 
-    .mini-penguin {
+    .mini-panda {
         font-size: 125px;
     }
 
@@ -422,13 +441,17 @@ h1 span {
     .reveal-message {
         font-size: 23px;
     }
+
+    .crying-panda {
+        min-height: 190px;
+    }
 }
 
 .reveal-emoji.hugging {
-    animation: penguinHug 0.7s ease-in-out infinite alternate;
+    animation: pandaHug 0.7s ease-in-out infinite alternate;
 }
 
-@keyframes penguinHug {
+@keyframes pandaHug {
     0% {
         transform: scale(1) rotate(-8deg);
     }
@@ -1078,5 +1101,66 @@ h1 span {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
+    }
+}
+.crying-panda-image {
+    display: block;
+    width: min(90%, 450px);
+    height: auto;
+    margin: 25px auto;
+    border-radius: 16px;
+    animation: pandaSad 2s ease-in-out infinite;
+}
+
+@keyframes pandaSad {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+.panda {
+    display: block;
+    width: min(85%, 380px);
+    height: auto;
+    margin: 20px auto;
+    object-fit: contain;
+    animation: pandaWelcome 3s ease-in-out infinite;
+}
+
+@keyframes pandaWelcome {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@media (max-width: 480px) {
+    .panda {
+        width: min(90%, 300px);
+    }
+}
+
+/* Three panda surprise pictures */
+.penguin-art {
+    display: block;
+    width: 100%;
+    height: 155px;
+    object-fit: contain;
+    margin: 0 auto 12px;
+    font-size: initial;
+    animation: pandaWelcome 3s ease-in-out infinite;
+}
+
+.penguin-card {
+    overflow: hidden;
+}
+
+@media (max-width: 480px) {
+    .penguin-art {
+        height: 125px;
     }
 }

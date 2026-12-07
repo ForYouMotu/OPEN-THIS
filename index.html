@@ -4,14 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fffaf3">
     <title>Happy Birthday Anandana!</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
+
 <body>
 
     <!-- SCREEN 1: WELCOME -->
     <main class="birthday-card" id="homeScreen">
+
         <header class="top-note">♥ A LITTLE BIRTHDAY SURPRISE ♥</header>
 
         <section class="heading">
@@ -24,42 +27,47 @@
             <span class="floating-heart">♥</span>
             <span class="floating-star">✦</span>
 
-            <svg class="penguin" viewBox="0 0 340 270">
-                <ellipse cx="126" cy="239" rx="34" ry="12" fill="#E8A34D" stroke="#423A32" stroke-width="4"/>
-                <ellipse cx="214" cy="239" rx="34" ry="12" fill="#E8A34D" stroke="#423A32" stroke-width="4"/>
-                <path d="M77 129 C77 62 112 26 170 26 C228 26 263 65 263 132 L257 207 C251 235 220 247 170 247 C120 247 89 235 83 207Z" fill="#66715C" stroke="#423A32" stroke-width="5"/>
-                <path d="M111 145 C111 91 132 67 170 67 C208 67 229 92 229 145 L225 205 C219 225 198 232 170 232 C142 232 121 225 115 205Z" fill="#FFF9EA" stroke="#423A32" stroke-width="3.5"/>
-                <path d="M82 145 C53 158 54 204 82 218 C98 222 105 202 103 181Z" fill="#59644F" stroke="#423A32" stroke-width="4"/>
-                <path d="M258 143 C283 157 284 200 258 216 C244 220 237 201 239 181Z" fill="#59644F" stroke="#423A32" stroke-width="4"/>
-                <path d="M136 116 Q144 108 152 116 M188 116 Q196 108 204 116" fill="none" stroke="#423A32" stroke-width="3.5" stroke-linecap="round"/>
-                <ellipse cx="128" cy="135" rx="10" ry="6" fill="#F3A6A0"/>
-                <ellipse cx="212" cy="135" rx="10" ry="6" fill="#F3A6A0"/>
-                <path d="M161 127 Q170 137 179 127 Q174 119 170 120 Q165 120 161 127Z" fill="#E9A747" stroke="#423A32" stroke-width="2.5"/>
-                <path d="M163 151 Q170 158 177 151" fill="none" stroke="#423A32" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M130 34 L158 3 L183 33Z" fill="#F3A1A1" stroke="#423A32" stroke-width="3.5"/>
-                <circle cx="158" cy="5" r="5" fill="#F0C75E"/>
-                <path d="M225 180 Q270 170 306 181" fill="none" stroke="#423A32" stroke-width="4" stroke-linecap="round"/>
-                <rect x="241" y="146" width="59" height="33" rx="7" fill="#F5B6C2" stroke="#423A32" stroke-width="3.5"/>
-                <path d="M241 157 Q250 164 259 157 Q268 164 277 157 Q288 164 300 157" fill="none" stroke="#FFF5E8" stroke-width="4"/>
-                <path d="M270 146 V128" stroke="#423A32" stroke-width="3.5"/>
-                <path d="M270 125 C261 116 271 108 273 101 C282 112 282 120 270 125Z" fill="#F0B94E"/>
-            </svg>
+            <!-- CUTE PANDA ILLUSTRATION -->
+           <img
+    src="Screenshot 2026-12-08 005457.png"
+    alt="Cute panda holding a birthday gift"
+    class="panda"
+>
         </div>
 
         <section class="bottom-area">
-            <p class="birthday-line">A day as lovely and special as you are ♡</p>
-            <p class="signature">made with love by <strong>KRISH</strong></p>
-            <button class="main-button" id="startButton">LET'S CELEBRATE ♡</button>
+            <p class="birthday-line">
+                A day as lovely and special as you are ♡
+            </p>
+
+            <p class="signature">
+                made with love by <strong>YOUR GOOFY</strong>
+            </p>
+
+            <button class="main-button" id="startButton">
+                LET'S CELEBRATE ♡
+            </button>
+
             <p class="hint">psst... there's more waiting for you</p>
         </section>
+
     </main>
+
 
     <!-- SCREEN 2: ACCEPT THE GIFT -->
     <main class="screen" id="giftScreen" hidden>
+
         <div class="screen-content">
+
             <p class="eyebrow">a tiny question for you...</p>
+
             <h1>PLS ACCEPT<br><span>THE GIFT</span></h1>
-            <div class="mini-penguin">🐧<span class="gift-emoji">🎁</span></div>
+<img
+    src="Screenshot 2026-12-08 011124.png"
+    alt="Hand-drawn panda holding a red heart"
+    class="mini-panda"
+>
+
             <p class="message">I made a little something for you ♡</p>
 
             <div class="button-row">
@@ -67,75 +75,130 @@
                 <button class="choice no" id="noButton">NO</button>
             </div>
 
-            <p class="signature">with love, KRISH</p>
+            <p class="signature">with love, GOOFY</p>
+
         </div>
     </main>
+
 
     <!-- SCREEN 3: NO RESPONSE -->
     <main class="screen" id="noScreen" hidden>
+
         <div class="screen-content">
+
             <p class="eyebrow">umm... excuse me?!</p>
+
             <h1>WHY DID YOU<br><span>CLICK NO!</span></h1>
 
-            <img src="Screenshot 2026-12-05 235728.png"
-                 alt="A crying penguin covering its face"
-                 class="crying-penguin">
+            <!-- CRYING PANDA -->
+           <img
+    src="Screenshot 2026-12-06 235529.png"
+    alt="A cute crying panda with broken hearts"
+    class="crying-panda-image"
+>
+            <p class="message">
+                Look what you did! My panda is crying 😭
+            </p>
 
-            <p class="message">Look what you did! My penguin is crying 😭</p>
-            <button class="choice retry" id="retryButton">TRY AGAIN ↻</button>
-            <p class="signature">KRISH IS EMOTIONALLY DAMAGED ♡</p>
+            <button class="choice retry" id="retryButton">
+                TRY AGAIN ↻
+            </button>
+
+            <p class="signature">GOOFY IS EMOTIONALLY DAMAGED ♡</p>
+
         </div>
     </main>
+
 
     <!-- SCREEN 4: YES RESPONSE -->
     <main class="screen" id="yesScreen" hidden>
+
         <div class="screen-content">
+
             <p class="eyebrow">that's my girl!</p>
+
             <h1>YAY! YOU<br><span>ACCEPTED!</span></h1>
+
             <div class="happy-heart">♡</div>
-            <p class="message">Now choose your little penguin surprise...</p>
-            <button class="choice yes" id="surpriseButton">LET'S GO! ♡</button>
-            <p class="signature">with all my love, KRISH</p>
+
+            <p class="message">
+                Now choose your little panda surprise...
+            </p>
+
+            <button class="choice yes" id="surpriseButton">
+                LET'S GO! ♡
+            </button>
+
+            <p class="signature">with all my love, GOOFY</p>
+
         </div>
     </main>
 
-    <!-- SCREEN 5: THREE PENGUINS -->
-    <main class="screen" id="penguinScreen" hidden>
-        <div class="screen-content">
-            <p class="eyebrow">three little surprises, just for you</p>
-            <h1>CHOOSE YOUR<br><span>PENGUIN!</span></h1>
-            <p class="message">Which little friend should we open first?</p>
 
-            <div class="penguin-options">
-                <button class="penguin-card" data-surprise="letter">
-                    <span class="penguin-art">🐧</span>
-                    <span class="penguin-label">THE LETTER</span>
-                    <span class="penguin-icon">💌</span>
-                </button>
+    
+<!-- SCREEN 5: THREE CUTE PANDAS -->
+<main class="screen" id="penguinScreen" hidden>
 
-                <button class="penguin-card" data-surprise="reminder">
-                    <span class="penguin-art">🐧</span>
-                    <span class="penguin-label">A REMINDER</span>
-                    <span class="penguin-icon">🌟</span>
-                </button>
+    <div class="screen-content">
 
-                <button class="penguin-card" data-surprise="hug">
-                    <span class="penguin-art">🐧</span>
-                    <span class="penguin-label">A HUG</span>
-                    <span class="penguin-icon">🫂</span>
-                </button>
-            </div>
+        <p class="eyebrow">
+            three little surprises, just for you
+        </p>
 
-            <p class="signature">pick one, birthday girl ♡</p>
+        <h1>CHOOSE YOUR<br><span>PANDA!</span></h1>
+
+        <p class="message">
+            Which little friend should we open first?
+        </p>
+
+        <div class="penguin-options">
+
+            <button class="penguin-card" data-surprise="letter">
+                <img src="Screenshot 2026-12-08 011018.png"
+                     alt="Panda holding a love letter"
+                     class="penguin-art">
+                <span class="penguin-label">THE LETTER</span>
+                <span class="penguin-icon">💌</span>
+            </button>
+
+            <button class="penguin-card" data-surprise="reminder">
+                <img src="Screenshot 2026-12-08 011421.png"
+                     alt="Panda peeking from bamboo"
+                     class="penguin-art">
+                <span class="penguin-label">A REMINDER</span>
+                <span class="penguin-icon">🌟</span>
+            </button>
+
+            <button class="penguin-card" data-surprise="hug">
+                <img src="Screenshot 2026-12-08 011517.png"
+                     alt="Panda hugging a teddy bear"
+                     class="penguin-art">
+                <span class="penguin-label">A HUG</span>
+                <span class="penguin-icon">🫂</span>
+            </button>
+
         </div>
-    </main>
+
+        <p class="signature">pick one, birthday girl ♡</p>
+
+    </div>
+</main>
+
+
 
     <!-- SCREEN 6: SURPRISE REVEAL -->
     <main class="screen" id="revealScreen" hidden>
+
         <div class="screen-content">
-            <p class="eyebrow" id="revealEyebrow">a little something for you...</p>
+
+            <p class="eyebrow" id="revealEyebrow">
+                a little something for you...
+            </p>
+
             <div class="reveal-emoji" id="revealEmoji">💌</div>
+
             <h1 id="revealTitle">JUST FOR<br><span>YOU</span></h1>
+
             <p class="reveal-message" id="revealMessage"></p>
 
             <button class="choice yes cake-next" id="cakeButton">
@@ -146,9 +209,13 @@
                 CHOOSE ANOTHER ↶
             </button>
 
-            <p class="signature">always cheering for you, KRISH ♡</p>
+            <p class="signature">
+                always cheering for you, KRISH ♡
+            </p>
+
         </div>
     </main>
+
 
     <!-- SCREEN 7: BIRTHDAY CAKE -->
     <main class="screen cake-screen" id="cakeScreen" hidden>
@@ -161,7 +228,9 @@
         <div class="balloon-container" id="balloonContainer"></div>
 
         <div class="screen-content cake-content">
+
             <p class="eyebrow">one last birthday wish...</p>
+
             <h1 class="cake-heading">MAKE A<br><span>WISH!</span></h1>
 
             <p class="message" id="cakeInstruction">
@@ -169,7 +238,9 @@
             </p>
 
             <div class="cake">
+
                 <div class="candles">
+
                     <div class="candle">
                         <div class="flame" id="flame1"></div>
                         <div class="wick"></div>
@@ -187,6 +258,7 @@
                         <div class="wick"></div>
                         <div class="candle-stick"></div>
                     </div>
+
                 </div>
 
                 <div class="cake-top"></div>
@@ -197,6 +269,7 @@
                 </div>
 
                 <div class="cake-plate"></div>
+
             </div>
 
             <button class="choice yes" id="micButton">
@@ -223,12 +296,17 @@
                 OPEN YOUR GIFT 🎁
             </button>
 
-            <p class="signature">a little birthday magic from KRISH ♡</p>
+            <p class="signature">
+                a little birthday magic from KRISH ♡
+            </p>
+
         </div>
     </main>
 
+
     <!-- SCREEN 8: MEMORY PATHWAY -->
     <main class="screen memory-screen" id="memoryScreen" hidden>
+
         <div class="screen-content memory-content">
 
             <p class="eyebrow">a little journey through the heart</p>
@@ -245,55 +323,78 @@
             <div class="memory-path">
 
                 <article class="memory-stop">
-                    <div class="memory-number">01 · A BEAUTIFUL BEGINNING</div>
+
+                    <div class="memory-number">
+                        01 · A BEAUTIFUL BEGINNING
+                    </div>
 
                     <div class="polaroid">
-                        <img src="https://picsum.photos/id/1011/600/700"
+
+                        <img src="f4f00c52-40c7-4e07-bcbb-15285670ad8c.jpg"
                              alt="Sample nature memory">
+
                         <p>Some moments just feel special ♡</p>
+
                     </div>
 
                     <p class="memory-note">
                         Every lovely story starts somewhere...
                     </p>
+
                 </article>
 
                 <div class="path-heart">♡</div>
 
                 <article class="memory-stop memory-right">
-                    <div class="memory-number">02 · LITTLE MOMENTS</div>
+
+                    <div class="memory-number">
+                        02 · LITTLE MOMENTS
+                    </div>
 
                     <div class="polaroid">
-                        <img src="https://picsum.photos/id/1025/600/700"
+
+                        <img src="1f3b2961-0a2d-475b-8e00-7ecf57f40285.jpg"
                              alt="Sample cute dog memory">
+
                         <p>Little things, big smiles ♡</p>
+
                     </div>
 
                     <p class="memory-note">
                         It's the smallest things that become our favourite memories.
                     </p>
+
                 </article>
 
                 <div class="path-heart">✦</div>
 
                 <article class="memory-stop">
-                    <div class="memory-number">03 · MORE TO COME</div>
+
+                    <div class="memory-number">
+                        03 · MORE TO COME
+                    </div>
 
                     <div class="polaroid">
-                        <img src="https://picsum.photos/id/1035/600/700"
+
+                        <img src="6dc9da4d-4b65-4cd5-811e-f91717c41e89.jpg"
                              alt="Sample landscape memory">
+
                         <p>Our story keeps going ♡</p>
+
                     </div>
 
                     <p class="memory-note">
                         The best chapters are still waiting to be written.
                     </p>
+
                 </article>
 
             </div>
 
             <div class="memory-ending">
+
                 <div class="ending-heart">♡</div>
+
                 <h2>MY FAVOURITE<br>STORY IS OURS.</h2>
 
                 <p>
@@ -305,6 +406,7 @@
                 <p class="memory-signature">
                     Forever cheering for you — KRISH ♡
                 </p>
+
             </div>
 
             <button class="choice retry" id="memoryBackButton">
@@ -314,8 +416,10 @@
         </div>
     </main>
 
+
     <!-- SCREEN 9: THE FINAL GIFT -->
     <main class="screen gift-letter-screen" id="giftLetterScreen" hidden>
+
         <div class="screen-content gift-letter-content">
 
             <p class="eyebrow">one last little surprise...</p>
@@ -328,8 +432,10 @@
                 I saved something special for you. Tap to open it!
             </p>
 
-            <button class="gift-box-button" id="giftBoxButton"
-                    aria-expanded="false" aria-controls="letterPaper">
+            <button class="gift-box-button"
+                    id="giftBoxButton"
+                    aria-expanded="false"
+                    aria-controls="letterPaper">
 
                 <span class="gift-box-emoji">🎁</span>
                 <span class="gift-box-label">TAP TO OPEN</span>
@@ -337,13 +443,17 @@
             </button>
 
             <section class="letter-paper" id="letterPaper" hidden>
+
                 <div class="letter-decoration">💌 ✨ 💗</div>
 
                 <h2>To My Favourite Human ♡</h2>
 
                 <p id="birthdayLetterText"></p>
 
-                <div class="letter-signature">With love, always ♡</div>
+                <div class="letter-signature">
+                    With love, always ♡
+                </div>
+
             </section>
 
             <button class="choice retry" id="giftBackButton">
