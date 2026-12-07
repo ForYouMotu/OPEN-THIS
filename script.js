@@ -84,7 +84,7 @@ const surprises = {
         emoji: "💌",
         eyebrow: "GOOFY has leaved this letter for you",
         title: "JUST FOR<br><span>YOU</span>",
-        message: `Dear MOTU,
+        message: `Dear MOOTU,
 
 First of all, HAPPY BIRTHDAY! ❤️
 
@@ -98,7 +98,7 @@ And whenever life gets a little difficult, remember that you deserve happiness, 
 
 Thank you for being YOU.
 
-Happy Birthday once again, Anandana. Here's to many more memories, laughs and silly adventures!
+Happy Birthday once again, MOOTU. Here's to many more memories, laughs and silly adventures!
 
 With lots of love,
 YOUR GOOFY ♡`
@@ -108,7 +108,7 @@ YOUR GOOFY ♡`
         emoji: "🌷",
         eyebrow: "something I want you to remember",
         title: "YOU ARE<br><span>AMAZING!</span>",
-        message: `Hey Anandana!
+        message: `Hey MOOTU!
 
 A few little reminders:
 
@@ -147,7 +147,7 @@ May your day be full of happiness, warm moments, unexpected surprises and endles
 
 Sending you a thousand virtual hugs!
 
-HAPPY BIRTHDAY, ANANDANA! ♡
+HAPPY BIRTHDAY, MOOTU! ♡
 
 — GOOFY`
     }
